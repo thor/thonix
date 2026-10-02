@@ -31,6 +31,7 @@
     # grafana stack tools
     grafana-loki
     grafana-alloy
+    gcx
     grizzly
     jsonnet
     jsonnet-bundler

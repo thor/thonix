@@ -138,6 +138,8 @@ in
     "antinote" # delightful little temporary note app
     "qlmarkdown" # markdown previews
     "yojam" # rule-based browser selection
+    "vlc" # plays anything
+    "zed" # fast editor
   ];
 
   homebrew.masApps = mkIf isDarwin {
