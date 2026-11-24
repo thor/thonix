@@ -45,10 +45,6 @@
       url = "github:Sikarugir-App/homebrew-sikarugir";
       flake = false;
     };
-    krun = {
-      url = "github:slp/homebrew-krun";
-      flake = false;
-    };
     presspeech = {
       url = "github:rcourtman/homebrew-presspeech";
       flake = false;

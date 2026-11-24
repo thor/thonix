@@ -102,22 +102,6 @@
         "type": "github"
       }
     },
-    "krun": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1793986963,
-        "narHash": "sha256-0Zs1IV5kkQpcojMLZDI9H/pZWEIv69P4pRLmVQY1taQ=",
-        "owner": "slp",
-        "repo": "homebrew-krun",
-        "rev": "acc963ff862b401156b95830eaf2e5e15948f4b2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "slp",
-        "repo": "homebrew-krun",
-        "type": "github"
-      }
-    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -199,7 +183,6 @@
         "homebrew-bundle": "homebrew-bundle",
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",
-        "krun": "krun",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs",
