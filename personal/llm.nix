@@ -59,6 +59,7 @@ in
     ollama # local models
     opencode # local agentic approach
     herdr # llm multiplexer
+    graphify # codebase knowledge graph for agents
   ];
 
   homebrew.casks = mkIf isDarwin [
