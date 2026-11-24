@@ -23,6 +23,12 @@
 
     # homebrew and declarative taps
     nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
+    nix-homebrew.inputs.brew-src.follows = "brew-src";
+    # newer than nix-homebrew's pin; homebrew-core needs brew >= 7.0.14 for `manifest_sha256`
+    brew-src = {
+      url = "github:Homebrew/brew/7.0.16";
+      flake = false;
+    };
     homebrew-core = {
       url = "github:homebrew/homebrew-core";
       flake = false;

@@ -33,6 +33,12 @@
 
     user = config.system.primaryUser;
 
+    # nix-homebrew labels the package with its own lock's brew version, so set it here
+    package = inputs.brew-src // {
+      name = "brew-7.0.16";
+      version = "7.0.16";
+    };
+
     # see homebrew.taps
     taps = {
       "homebrew/homebrew-core" = inputs.homebrew-core;
