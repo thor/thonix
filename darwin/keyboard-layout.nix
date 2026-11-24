@@ -16,7 +16,7 @@ in
   };
 
   config = {
-    system.activationScripts.postActivation.text = lib.mkForce ''
+    system.activationScripts.postActivation.text = ''
       TRACKING_FILE="/var/db/.nix-custom-keyboard-layout-installed"
       TARGET_DIR="/Library/Keyboard Layouts"
 
