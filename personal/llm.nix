@@ -76,6 +76,7 @@ in
         "antigravity-cli" # google-esque cursor alternative, so-so
         "claude-code@latest"
         "agentsview" # browse and search past agent sessions
+        "zed-delta" # multiplayer agent threads, by zed
         "lm-studio" # me likey mlx without ollama, too
         "rcourtman/presspeech/presspeech" # one press dictation
       ];
