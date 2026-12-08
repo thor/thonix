@@ -133,6 +133,38 @@ in
   # $ nix-env -qaP | grep wget
   environment.systemPackages = corePackages ++ development ++ services ++ docs;
 
+  # desktop-notifier 6.3.0 needs rubicon-objc 0.5.7 or later.
+  # nixpkgs has rubicon-objc 0.5.3, so the maestral build fails.
+  # This overlay changes rubicon-objc to 0.5.7 for these two versions only.
+  # If nixpkgs changes one of the versions, eval shows a warning. Then remove this overlay.
+  nixpkgs.overlays = [
+    # Module-level `lib` here causes infinite recursion; use `prev`.
+    (final: prev: {
+      pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+        # Keep the condition inside the value. An `if` around the attribute set
+        # causes infinite recursion, because Nix must know the attribute names first.
+        (pyfinal: pyprev: {
+          rubicon-objc =
+            if pyprev.rubicon-objc.version == "0.5.3" && pyprev.desktop-notifier.version == "6.3.0" then
+              pyprev.rubicon-objc.overridePythonAttrs (old: rec {
+                version = "0.5.7";
+                src = prev.fetchFromGitHub {
+                  owner = "beeware";
+                  repo = "rubicon-objc";
+                  tag = "v${version}";
+                  hash = "sha256-dsEx9cPkJAgShDne4YbY2yaHQsSS8ljXhX2TpOzfNS4=";
+                };
+                # 0.5.7 moved the tests to testbed/, and the nixpkgs check phase cannot build them.
+                # The import check still runs.
+                doCheck = false;
+              })
+            else
+              prev.lib.warn "personal/default.nix: rubicon-objc is ${pyprev.rubicon-objc.version} and desktop-notifier is ${pyprev.desktop-notifier.version}; remove the rubicon-objc 0.5.7 overlay" pyprev.rubicon-objc;
+        })
+      ];
+    })
+  ];
+
   # Enable beautiful direnv
   programs.direnv.enable = true;
 
