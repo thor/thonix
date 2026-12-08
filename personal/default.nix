@@ -3,6 +3,30 @@ let
   inherit (lib) mkIf;
   inherit (pkgs.stdenv.hostPlatform) isDarwin;
 
+  # nixpkgs has an old hash for the josm 19700 macOS zip.
+  # NixOS/nixpkgs#592346 took the hash from one JOSM build.
+  # JOSM then ran the build again (JOSM/josm run 44933097964).
+  # That build signed the app again and replaced the zip under the same name.
+  # This override uses the new hash, on darwin only.
+  # If nixpkgs changes the josm version, eval shows a warning. Then remove this override.
+  josm =
+    if !isDarwin then
+      pkgs.josm
+    else if pkgs.josm.version != "19700" then
+      lib.warn "personal/default.nix: josm is now ${pkgs.josm.version}; remove the 19700 hash override" pkgs.josm
+    else
+      pkgs.josm.overrideAttrs (_: {
+        installPhase = ''
+          mkdir -p $out/Applications
+          ${pkgs.unzip}/bin/unzip ${
+            pkgs.fetchurl {
+              url = "https://josm.openstreetmap.de/download/macosx/josm-macos-19700-java25.zip";
+              hash = "sha256-KRbT4DXiv3ocT4h+2urADviElXizAkmhe11SdZt0uI0=";
+            }
+          } 'JOSM.app/*' -d $out/Applications
+        '';
+      });
+
   corePackages = with pkgs; [
     # core utilities
     bat # bats are better than cats
