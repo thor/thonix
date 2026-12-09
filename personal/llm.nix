@@ -76,7 +76,12 @@ in
         "antigravity-cli" # google-esque cursor alternative, so-so
         "claude-code@latest"
         "agentsview" # browse and search past agent sessions
-        "zed-delta" # multiplayer agent threads, by zed
+        # Multiplayer agent threads, by zed. Skip its `delta` CLI symlink so it
+        # does not shadow git-delta (the git pager) in /opt/homebrew/bin.
+        {
+          name = "zed-delta";
+          args.no_binaries = true;
+        }
         "lm-studio" # me likey mlx without ollama, too
         "rcourtman/presspeech/presspeech" # one press dictation
       ];
