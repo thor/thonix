@@ -72,9 +72,9 @@ in
       ];
 
       homebrew.casks = mkIf isDarwin [
-        "chatgpt" # just another llm
         "antigravity-cli" # google-esque cursor alternative, so-so
-        "claude-code@latest"
+        "claude" # useful for remote sessions
+        "claude-code@latest" # useful for the good stuff
         "agentsview" # browse and search past agent sessions
         # Multiplayer agent threads, by zed. Skip its `delta` CLI symlink so it
         # does not shadow git-delta (the git pager) in /opt/homebrew/bin.
@@ -99,6 +99,7 @@ in
 
       homebrew.brews = mkIf isDarwin [
         "rtk" # reduce token usage
+        "kata" # local-first issue tracker for humans and agents
       ];
     }
 
