@@ -193,6 +193,7 @@ in
     "rescuetime" # tracking my own time usage (and productivity)
     "antinote" # delightful little temporary note app
     "qlmarkdown" # markdown previews
+    "parsec" # the power of accelerated remote desktop
     "yojam" # rule-based browser selection
     "vlc" # plays anything
     "zed" # fast editor
