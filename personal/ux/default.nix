@@ -12,8 +12,8 @@ in
   imports = [
     ./darwin.nix
     ./yabai.nix
-    # TODO: remove once yabai ships a working native space switcher on
-    # macOS 27 (yabai.nix already carries a fork for the same reason).
+    # yabai can't focus spaces on macOS 27 yet, so this does it instead.
+    # TODO: drop once yabai's scripting addition supports macOS 27.
     ./instant-space-switcher.nix
   ];
 
