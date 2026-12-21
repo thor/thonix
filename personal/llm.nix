@@ -69,12 +69,12 @@ in
         opencode # local agentic approach
         herdr # llm multiplexer
         graphify # codebase knowledge graph for agents
+        (callPackage ../packages/claude-code/package.nix { })
       ];
 
       homebrew.casks = mkIf isDarwin [
         "antigravity-cli" # google-esque cursor alternative, so-so
         "claude" # useful for remote sessions
-        "claude-code@latest" # useful for the good stuff
         "agentsview" # browse and search past agent sessions
         # Multiplayer agent threads, by zed. Skip its `delta` CLI symlink so it
         # does not shadow git-delta (the git pager) in /opt/homebrew/bin.
