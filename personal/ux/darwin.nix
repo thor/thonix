@@ -11,11 +11,13 @@ lib.mkIf isDarwin {
     "hammerspoon"
     # hide the notch
     "topnotch"
+    # app starter which is much more useful than spotlight.
+    # It updates itself, and older versions cannot open a newer database, so
+    # do not let nix pin it.
+    "raycast"
   ];
 
   environment.systemPackages = with pkgs; [
-    # app starter which is much more useful than spotlight
-    raycast
     # friendly terminal improvement
     iterm2
     # windows-style alt-tabbing
