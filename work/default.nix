@@ -56,7 +56,6 @@
     "docker"
     "docker-compose"
     "helm"
-    "mcpm" # attempt at handling multiple mcps
   ];
   homebrew.casks = [
     "linear"
