@@ -78,6 +78,8 @@ in
         "agentsview" # browse and search past agent sessions
         # Multiplayer agent threads, by zed. Skip its `delta` CLI symlink so it
         # does not shadow git-delta (the git pager) in /opt/homebrew/bin.
+        # This only holds for the first install: brew does not store the flag,
+        # so an upgrade relinks it. postActivation below removes it again.
         {
           name = "zed-delta";
           args.no_binaries = true;
@@ -101,6 +103,14 @@ in
         "rtk" # reduce token usage
         "kata" # local-first issue tracker for humans and agents
       ];
+
+      # Drop zed-delta's CLI link if a cask upgrade put it back. Runs after brew.
+      system.activationScripts.postActivation.text = mkIf isDarwin (mkAfter ''
+        if [ "$(readlink /opt/homebrew/bin/delta)" = /Applications/Delta.app/Contents/MacOS/delta ]; then
+          echo "removing zed-delta's delta link so git-delta wins..." >&2
+          rm -f /opt/homebrew/bin/delta
+        fi
+      '');
     }
 
     (mkIf (isDarwin && agentsviewSetup) {
