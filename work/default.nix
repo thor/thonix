@@ -60,9 +60,6 @@
   ];
   homebrew.casks = [
     "linear"
-    # it's llm o'clock
-    "cursor"
-    "cursor-cli"
   ];
 
   system.defaults = {
